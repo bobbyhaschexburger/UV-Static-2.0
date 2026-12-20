@@ -137,7 +137,9 @@
     <iframe id="proxy-frame" allow="fullscreen; autoplay; gamepad; microphone; clipboard-read; clipboard-write" allowfullscreen></iframe>
   </div>
 
-  <script>
+  <script type="module">
+    import { getUV } from "/active/scripts/prxy.mjs";
+
     const form = document.getElementById("search-form");
     const input = document.getElementById("url-input");
     const statusEl = document.getElementById("status");
@@ -146,26 +148,15 @@
     const frame = document.getElementById("proxy-frame");
 
     async function launchUrl(raw) {
-      statusEl.textContent = "Connecting...";
-      let target = raw.trim();
+      const target = raw.trim();
       if (!target) return;
-
-      if (!/^https?:\/\//i.test(target)) {
-        if (target.includes(".") && !target.includes(" ")) {
-          target = "https://" + target;
-        } else {
-          target = "https://brave.com" + encodeURIComponent(target);
-        }
-      }
-
+      statusEl.textContent = "Connecting...";
       try {
-        if (!navigator.serviceWorker) {
-          throw new Error("Service workers not supported in this browser.");
-        }
-        await navigator.serviceWorker.register("/active/uv/sw.js", { scope: __uv$config.prefix });
+        const proxiedUrl = await getUV(target);
         homeEl.style.display = "none";
         wrapEl.style.display = "block";
-        frame.src = __uv$config.prefix + __uv$config.encodeUrl(target);
+        frame.src = proxiedUrl;
+        statusEl.textContent = "";
       } catch (err) {
         statusEl.textContent = "Error: " + err.message;
       }
@@ -177,11 +168,11 @@
     });
 
     document.getElementById("btn-cloudmoon").addEventListener("click", () => {
-      launchUrl("https://cloudmoonapp.com");
+      launchUrl("https://web." + "https://cloudmoonapp.com");
     });
 
     document.getElementById("btn-nowgg").addEventListener("click", () => {
-      launchUrl("https://now.gg");
+      launchUrl("https://" + "now.gg/apps/roblox-corporation/5349/roblox.html");
     });
 
     document.getElementById("fs-btn").addEventListener("click", () => {
@@ -194,3 +185,4 @@
   </script>
 </body>
 </html>
+
