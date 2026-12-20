@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TuffMath | More Privacy</title>
-  <script src="uv/uv.bundle.js" defer></script>
-  <script src="uv/uv.config.js" defer></script>
+  <script src="/active/uv/uv.bundle.js" defer></script>
+  <script src="/active/uv/uv.config.js" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html, body {
@@ -154,7 +154,7 @@
         if (target.includes(".") && !target.includes(" ")) {
           target = "https://" + target;
         } else {
-          target = "https://" + "https://brave.com" + encodeURIComponent(target);
+          target = "https://brave.com" + encodeURIComponent(target);
         }
       }
 
@@ -162,7 +162,7 @@
         if (!navigator.serviceWorker) {
           throw new Error("Service workers not supported in this browser.");
         }
-        await navigator.serviceWorker.register(__uv$config.sw, { scope: __uv$config.prefix });
+        await navigator.serviceWorker.register("/active/uv/sw.js", { scope: __uv$config.prefix });
         homeEl.style.display = "none";
         wrapEl.style.display = "block";
         frame.src = __uv$config.prefix + __uv$config.encodeUrl(target);
@@ -177,11 +177,11 @@
     });
 
     document.getElementById("btn-cloudmoon").addEventListener("click", () => {
-      launchUrl("https://" + "https://cloudmoonapp.com");
+      launchUrl("https://cloudmoonapp.com");
     });
 
     document.getElementById("btn-nowgg").addEventListener("click", () => {
-      launchUrl("https://" + "now.gg/apps/roblox-corporation/5349/roblox.html");
+      launchUrl("https://now.gg");
     });
 
     document.getElementById("fs-btn").addEventListener("click", () => {
@@ -193,9 +193,4 @@
     });
   </script>
 </body>
-</html>
-
-      });
-    </script>
-  </body>
 </html>
